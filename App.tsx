@@ -1,20 +1,15 @@
-import { StatusBar } from 'expo-status-bar';
-import { StyleSheet, Text, View } from 'react-native';
+import { SafeAreaProvider } from "react-native-safe-area-context";
+import ThemeContextProvider from "./contexts/ThemeContext";
+import SettingsScreen from "./screens/SettingsScreen";
 
 export default function App() {
   return (
-    <View style={styles.container}>
-      <Text>Open up App.tsx to start working on your app!</Text>
-      <StatusBar style="auto" />
-    </View>
+    // O Provider envolve a tela: tudo abaixo dele pode ler o tema
+    // O App não passa nenhuma cor por props
+    <SafeAreaProvider>
+      <ThemeContextProvider>
+        <SettingsScreen />
+      </ThemeContextProvider>
+    </SafeAreaProvider>
   );
 }
-
-const styles = StyleSheet.create({
-  container: {
-    flex: 1,
-    backgroundColor: '#fff',
-    alignItems: 'center',
-    justifyContent: 'center',
-  },
-});
